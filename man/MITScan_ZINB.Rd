@@ -14,7 +14,7 @@ Rows and columns represent OTU names and samples, respectively.}
 
 \item{Z}{A matrix of covariates related to the zero component.}
 
-\item{A}{A matrix of continuous features, e.g. host gene expression from RNA-Seq.
+\item{A}{A matrix of numeric features, e.g. host gene expression from RNA-Seq.
 Rows and columns represent host gene names and samples, respectively.}
 
 \item{perm}{An integer indicating the number of permutations for genomic control.}

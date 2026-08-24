@@ -12,7 +12,6 @@ It can test associations between any zero-inflated count outcomes (`Ymat`, e.g. 
 and any numeric features (`A`, e.g. host gene expression, proteins, or metabolites),
 adjusting for covariates in the count (`X`) and zero (`Z`) components.
 
-
 ## Installation
 
 ```R

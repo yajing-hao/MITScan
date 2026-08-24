@@ -9,7 +9,7 @@
 #' Rows and columns represent OTU names and samples, respectively.
 #' @param X A matrix of covariates related to the count component.
 #' @param Z A matrix of covariates related to the zero component.
-#' @param A A matrix of continuous features, e.g. host gene expression from RNA-Seq.
+#' @param A A matrix of numeric features, e.g. host gene expression from RNA-Seq.
 #' Rows and columns represent host gene names and samples, respectively.
 #' @param perm An integer indicating the number of permutations for genomic control.
 #' @param no_cores An integer indicating the number of cores for parallel calculations.

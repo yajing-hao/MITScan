@@ -68,7 +68,7 @@ MITScan_ZIP = function(Ymat, X=NULL, Z=NULL, A, perm, no_cores=64, seed=1) {
 #' @param Y A vector of abundances for a given OTU.
 #' @param X A matrix of covariates related to the count component.
 #' @param Z A matrix of covariates related to the zero component.
-#' @param A A matrix of continuous features, e.g. host gene expression from RNA-Seq.
+#' @param A A matrix of numeric features, e.g. host gene expression from RNA-Seq.
 #' Rows and columns represent host gene names and samples, respectively.
 #' @param Ap A matrix of permuted host gene expression.
 #'

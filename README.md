@@ -9,7 +9,7 @@ MITScan performs score-based genome-wide association analysis of the microbiome 
 
 MITScan is a general method.
 It can test associations between any zero-inflated count outcomes (`Ymat`, e.g. OTU abundances)
-and any continuous features (`A`, e.g. host gene expression, proteins, or metabolites),
+and any numeric features (`A`, e.g. host gene expression, proteins, or metabolites),
 adjusting for covariates in the count (`X`) and zero (`Z`) components.
 
 
@@ -45,6 +45,7 @@ We calculate $p$-values with genomic control and adjust for multiple testing (de
 zinb1p = MITScan_pvalue(zinb1)
 head(zinb1p[order(zinb1p$padj), ])
 ```
+
 The returned data frame has one row per host gene and OTU pair, with columns `X` (host gene), `Y` (OTU), `score`, `pvalue`, `padj`, and `GC`.
 
 ## Author

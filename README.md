@@ -7,6 +7,11 @@
 Imbalances in microbial composition, potentially regulated by host gene expression, have been associated with various diseases.
 MITScan performs score-based genome-wide association analysis of the microbiome and host transcriptome using zero-inflated negative binomial models to uncover the mechanisms underlying human health and disease. 
 
+MITScan is a general method.
+It can test associations between any zero-inflated count outcomes (`Ymat`, e.g. OTU abundances)
+and any numeric features (`A`, e.g. host gene expression, proteins, or metabolites),
+adjusting for covariates in the count (`X`) and zero (`Z`) components.
+
 ## Installation
 
 ```R
@@ -31,10 +36,19 @@ We conduct score-based genome-wide association analysis across all OTU abundance
 zinb1 = MITScan_ZINB(Ymat=OTU, X=cvrt, Z=NULL, A=hostgene, perm=2, no_cores=8, seed=1)
 ```
 
-The ($i,j$) element of the returned matrix represents the score test statistic for the $i$-th host gene and the $j$-th OTU abundance. The last row contains the median of permuted score test statistics for each gene.
+The ($i,j$) element of the returned matrix represents the score test statistic for the $i$-th feature in `A` and the $j$-th count outcome in `Ymat` (here, the $i$-th host gene and the $j$-th OTU). The last row contains the mean of permuted score test statistics for each column of `Ymat`. Note that `perm=2` is for illustration only; in real analyses, a larger number of permutations (e.g. `perm=5` or more) is recommended for a stable genomic control factor.
+
+We calculate $p$-values with genomic control and adjust for multiple testing (default "BH").
+
+```R
+zinb1p = MITScan_pvalue(zinb1)
+head(zinb1p[order(zinb1p$padj), ])
+```
+
+The returned data frame has one row per host gene and OTU pair, with columns `X` (host gene), `Y` (OTU), `score`, `pvalue`, `padj`, and `GC`.
 
 ## Author
 Yajing Hao, Fei Zou
 
 ## Maintainer
-Yajing Hao <yajingh@live.unc.edu>
+Yajing Hao <yajingh at live.unc.edu>, Yiran Song <yrsong at email.unc.edu>

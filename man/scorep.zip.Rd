@@ -13,14 +13,14 @@ scorep.zip(Y, X, Z, A, Ap)
 
 \item{Z}{A matrix of covariates related to the zero component.}
 
-\item{A}{A matrix of host gene expression from RNA-Seq.
+\item{A}{A matrix of numeric features, e.g. host gene expression from RNA-Seq.
 Rows and columns represent host gene names and samples, respectively.}
 
 \item{Ap}{A matrix of permuted host gene expression.}
 }
 \value{
 A vector of score test statistics for a given OTU across all host genes
-and the median of permuted score test statistics.
+and the mean of permuted score test statistics.
 }
 \description{
 scorep.zip() computes score test statistics for a given OTU

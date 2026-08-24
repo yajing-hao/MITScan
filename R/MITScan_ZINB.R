@@ -5,11 +5,11 @@
 #' and returns a matrix where the (i,j) element of the matrix represents
 #' the score test statistic for the i-th host gene and the j-th OTU abundance.
 #'
-#' @param Ymat A matrix of OTU abundances from 16S rRNA sequencing.
+#' @param Ymat A matrix of zero-inflated count outcomes, e.g. OTU abundances from 16S rRNA sequencing.
 #' Rows and columns represent OTU names and samples, respectively.
 #' @param X A matrix of covariates related to the count component.
 #' @param Z A matrix of covariates related to the zero component.
-#' @param A A matrix of host gene expression from RNA-Seq.
+#' @param A A matrix of numeric features, e.g. host gene expression from RNA-Seq.
 #' Rows and columns represent host gene names and samples, respectively.
 #' @param perm An integer indicating the number of permutations for genomic control.
 #' @param no_cores An integer indicating the number of cores for parallel calculations.
@@ -17,7 +17,7 @@
 #'
 #' @return A matrix of score test statistics across all OTU abundances and host genes.
 #' Rows and columns represent host gene names and OTU names, respectively.
-#' The last row contains the median of permuted score test statistics for each OTU.
+#' The last row contains the mean of permuted score test statistics for each OTU.
 #'
 #' @examples
 #' OTU = IBD_OTU
@@ -68,12 +68,12 @@ MITScan_ZINB = function(Ymat, X=NULL, Z=NULL, A, perm, no_cores=64, seed=1) {
 #' @param Y A vector of abundances for a given OTU.
 #' @param X A matrix of covariates related to the count component.
 #' @param Z A matrix of covariates related to the zero component.
-#' @param A A matrix of host gene expression from RNA-Seq.
+#' @param A A matrix of numeric features, e.g. host gene expression from RNA-Seq.
 #' Rows and columns represent host gene names and samples, respectively.
 #' @param Ap A matrix of permuted host gene expression.
 #'
 #' @return A vector of score test statistics for a given OTU across all host genes
-#' and the median of permuted score test statistics.
+#' and the mean of permuted score test statistics.
 #'
 #' @import pscl
 #'
@@ -129,6 +129,6 @@ scorep.zinb = function(Y, X, Z, A, Ap) {
     m1 = S^2/I
     m2 = Sp^2/Ip
     m2 = m2[!is.na(m2)]
-    return(c(round(m1, 2), median(m2)))
+    return(c(round(m1, 2), mean(m2)))
   }
 }

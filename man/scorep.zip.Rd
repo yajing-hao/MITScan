@@ -20,7 +20,7 @@ Rows and columns represent host gene names and samples, respectively.}
 }
 \value{
 A vector of score test statistics for a given OTU across all host genes
-and the median of permuted score test statistics.
+and the mean of permuted score test statistics.
 }
 \description{
 scorep.zip() computes score test statistics for a given OTU

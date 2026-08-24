@@ -2,7 +2,13 @@
 
 export(MITScan_ZINB)
 export(MITScan_ZIP)
+export(MITScan_pvalue)
 export(scorep.zinb)
 export(scorep.zip)
 import(parallel)
 import(pscl)
+importFrom(stats,
+  p.adjust,
+  p.adjust.methods,
+  pchisq
+)

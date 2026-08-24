@@ -26,7 +26,7 @@ Rows and columns represent host gene names and samples, respectively.}
 \value{
 A matrix of score test statistics across all OTU abundances and host genes.
 Rows and columns represent host gene names and OTU names, respectively.
-The last row contains the median of permuted score test statistics for each OTU.
+The last row contains the mean of permuted score test statistics for each OTU.
 }
 \description{
 MITScan_ZIP() performs score-based genome-wide association analysis

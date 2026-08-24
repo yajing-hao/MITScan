@@ -16,14 +16,14 @@ adjustment method passed to \code{\link[stats]{p.adjust}}.
 Default is \code{"BH"}.}
 }
 \value{
-A data frame with one row per host gene–OTU pair and the
+A data frame with one row per host gene and OTU pair and the
 following columns:
 \describe{
-\item{X}{X: eg. Host gene name.}
-\item{Y}{Y: eg. OTU name.}
+\item{X}{Name of the feature in A (e.g. host gene).}
+\item{Y}{Name of the count outcome in Ymat (e.g. OTU).}
 \item{score}{Score test statistic.}
 \item{pvalue}{P-value based on the genomic-control-corrected score statistic.}
-\item{padj}{Adjusted p-value across all non-missing OTU–gene pairs.}
+\item{padj}{Adjusted p-value across all non-missing OTU-gene pairs.}
 \item{GC}{Mean permuted score test statistic for the OTU.}
 }
 }

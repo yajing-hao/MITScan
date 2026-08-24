@@ -5,11 +5,11 @@
 #' and returns a matrix where the (i,j) element of the matrix represents
 #' the score test statistic for the i-th host gene and the j-th OTU abundance.
 #'
-#' @param Ymat A matrix of OTU abundances from 16S rRNA sequencing.
+#' @param Ymat A matrix of zero-inflated count outcomes, e.g. OTU abundances from 16S rRNA sequencing.
 #' Rows and columns represent OTU names and samples, respectively.
 #' @param X A matrix of covariates related to the count component.
 #' @param Z A matrix of covariates related to the zero component.
-#' @param A A matrix of host gene expression from RNA-Seq.
+#' @param A A matrix of numeric features, e.g. host gene expression from RNA-Seq.
 #' Rows and columns represent host gene names and samples, respectively.
 #' @param perm An integer indicating the number of permutations for genomic control.
 #' @param no_cores An integer indicating the number of cores for parallel calculations.
@@ -68,7 +68,7 @@ MITScan_ZIP = function(Ymat, X=NULL, Z=NULL, A, perm, no_cores=64, seed=1) {
 #' @param Y A vector of abundances for a given OTU.
 #' @param X A matrix of covariates related to the count component.
 #' @param Z A matrix of covariates related to the zero component.
-#' @param A A matrix of host gene expression from RNA-Seq.
+#' @param A A matrix of continuous features, e.g. host gene expression from RNA-Seq.
 #' Rows and columns represent host gene names and samples, respectively.
 #' @param Ap A matrix of permuted host gene expression.
 #'

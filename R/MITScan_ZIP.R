@@ -33,10 +33,10 @@
 #'
 #' @import pscl
 #' @import parallel
+#' @importFrom stats coef model.matrix
 #'
 #' @export
 MITScan_ZIP = function(Ymat, X=NULL, Z=NULL, A, perm, no_cores=64, seed=1, r0=0.95) {
-  library(parallel)
   Ymat = as.matrix(round(Ymat))
   if (is.null(X)) {
     X = matrix(1, nrow=ncol(Ymat), ncol=1)

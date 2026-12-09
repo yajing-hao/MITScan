@@ -8,6 +8,8 @@ export(scorep.zip)
 import(parallel)
 import(pscl)
 importFrom(stats,
+  coef,
+  model.matrix,
   p.adjust,
   p.adjust.methods,
   pchisq

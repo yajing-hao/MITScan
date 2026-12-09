@@ -1,6 +1,6 @@
 Package: MITScan
 Title: Score-Based Genome-Wide Association Analysis of the Microbiome and Host Transcriptome
-Version: 0.0.0.9000
+Version: 1.0.0
 Authors@R: c(
     person("Yajing", "Hao", role = "aut"),
     person("Yiran", "Song", email = "yrsong001@gmail.com", role = c("aut", "cre")),

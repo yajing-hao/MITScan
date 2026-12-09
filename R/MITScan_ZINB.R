@@ -14,6 +14,12 @@
 #' @param perm An integer indicating the number of permutations for genomic control.
 #' @param no_cores An integer indicating the number of cores for parallel calculations.
 #' @param seed An integer specifying the seed for random number generation.
+#' @param r0 A number in (0, 1]. Host gene--OTU pairs with r >= r0 are excluded (set to NA),
+#' where r = 1 - I/I0 is the proportion of the information for the host gene effect
+#' attributable to the estimation of the null-model parameters (I is the adjusted
+#' information and I0 the unadjusted one). Values of r close to 1 indicate numerically
+#' unstable score statistics. The default 0.95 follows the paper; r0 = 1 keeps all pairs
+#' with positive information. The same rule is applied to the permuted statistics.
 #'
 #' @return A matrix of score test statistics across all OTU abundances and host genes.
 #' Rows and columns represent host gene names and OTU names, respectively.
@@ -29,7 +35,7 @@
 #' @import parallel
 #'
 #' @export
-MITScan_ZINB = function(Ymat, X=NULL, Z=NULL, A, perm, no_cores=64, seed=1) {
+MITScan_ZINB = function(Ymat, X=NULL, Z=NULL, A, perm, no_cores=64, seed=1, r0=0.95) {
   library(parallel)
   Ymat = as.matrix(round(Ymat))
   if (is.null(X)) {
@@ -50,7 +56,7 @@ MITScan_ZINB = function(Ymat, X=NULL, Z=NULL, A, perm, no_cores=64, seed=1) {
 
   clust = makeCluster(no_cores)
   clusterEvalQ(clust, library(pscl))
-  res = parApply(clust, Ymat, 1, scorep.zinb, X, Z, A, Ap)
+  res = parApply(clust, Ymat, 1, scorep.zinb, X, Z, A, Ap, r0)
   stopCluster(clust)
   rownames(res) = c(unlist(colnames(A)), "GC")
   return(res)
@@ -71,6 +77,12 @@ MITScan_ZINB = function(Ymat, X=NULL, Z=NULL, A, perm, no_cores=64, seed=1) {
 #' @param A A matrix of host gene expression from RNA-Seq.
 #' Rows and columns represent host gene names and samples, respectively.
 #' @param Ap A matrix of permuted host gene expression.
+#' @param r0 A number in (0, 1]. Host gene--OTU pairs with r >= r0 are excluded (set to NA),
+#' where r = 1 - I/I0 is the proportion of the information for the host gene effect
+#' attributable to the estimation of the null-model parameters (I is the adjusted
+#' information and I0 the unadjusted one). Values of r close to 1 indicate numerically
+#' unstable score statistics. The default 0.95 follows the paper; r0 = 1 keeps all pairs
+#' with positive information. The same rule is applied to the permuted statistics.
 #'
 #' @return A vector of score test statistics for a given OTU across all host genes
 #' and the mean of permuted score test statistics.
@@ -78,7 +90,7 @@ MITScan_ZINB = function(Ymat, X=NULL, Z=NULL, A, perm, no_cores=64, seed=1) {
 #' @import pscl
 #'
 #' @export
-scorep.zinb = function(Y, X, Z, A, Ap) {
+scorep.zinb = function(Y, X, Z, A, Ap, r0=0.95) {
   error0 =  tryCatch({
     zinb1 = zeroinfl(Y ~ 0 + X | 0 + Z, dist="negbin", link="logit")
   }, error = function(e) {e})
@@ -114,7 +126,8 @@ scorep.zinb = function(Y, X, Z, A, Ap) {
     i6 = rbind(i3,i4,i5)
     i7 = apply(i6, 2, function(x) {t(x) %*% i1 %*% x})
     I = i2 - i7
-    I = ifelse(I>0, I, NA)
+    r = i7 / i2
+    I = ifelse(I>0 & r<r0, I, NA)
 
     Sp = colSums(Sbeta*Ap)
     i2p = colSums(Dbeta*Ap^2)
@@ -124,7 +137,8 @@ scorep.zinb = function(Y, X, Z, A, Ap) {
     i6p = rbind(i3p,i4p,i5p)
     i7p = apply(i6p, 2, function(x) {t(x) %*% i1 %*% x})
     Ip = i2p - i7p
-    Ip = ifelse(Ip>0, Ip, NA)
+    rp = i7p / i2p
+    Ip = ifelse(Ip>0 & rp<r0, Ip, NA)
 
     m1 = S^2/I
     m2 = Sp^2/Ip

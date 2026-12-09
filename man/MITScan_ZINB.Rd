@@ -4,7 +4,16 @@
 \alias{MITScan_ZINB}
 \title{Perform score-based genome-wide association analysis using zero-inflated negative binomial models}
 \usage{
-MITScan_ZINB(Ymat, X = NULL, Z = NULL, A, perm, no_cores = 64, seed = 1)
+MITScan_ZINB(
+  Ymat,
+  X = NULL,
+  Z = NULL,
+  A,
+  perm,
+  no_cores = 64,
+  seed = 1,
+  r0 = 0.95
+)
 }
 \arguments{
 \item{Ymat}{A matrix of OTU abundances from 16S rRNA sequencing.
@@ -22,6 +31,13 @@ Rows and columns represent host gene names and samples, respectively.}
 \item{no_cores}{An integer indicating the number of cores for parallel calculations.}
 
 \item{seed}{An integer specifying the seed for random number generation.}
+
+\item{r0}{A number in (0, 1]. Host gene--OTU pairs with r >= r0 are excluded (set to NA),
+where r = 1 - I/I0 is the proportion of the information for the host gene effect
+attributable to the estimation of the null-model parameters (I is the adjusted
+information and I0 the unadjusted one). Values of r close to 1 indicate numerically
+unstable score statistics. The default 0.95 follows the paper; r0 = 1 keeps all pairs
+with positive information. The same rule is applied to the permuted statistics.}
 }
 \value{
 A matrix of score test statistics across all OTU abundances and host genes.

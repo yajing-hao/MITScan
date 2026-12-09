@@ -4,7 +4,7 @@
 \alias{scorep.zinb}
 \title{Compute score test statistics for a given OTU across host genes using zero-inflated negative binomial models}
 \usage{
-scorep.zinb(Y, X, Z, A, Ap)
+scorep.zinb(Y, X, Z, A, Ap, r0 = 0.95)
 }
 \arguments{
 \item{Y}{A vector of abundances for a given OTU.}
@@ -17,6 +17,13 @@ scorep.zinb(Y, X, Z, A, Ap)
 Rows and columns represent host gene names and samples, respectively.}
 
 \item{Ap}{A matrix of permuted host gene expression.}
+
+\item{r0}{A number in (0, 1]. Host gene--OTU pairs with r >= r0 are excluded (set to NA),
+where r = 1 - I/I0 is the proportion of the information for the host gene effect
+attributable to the estimation of the null-model parameters (I is the adjusted
+information and I0 the unadjusted one). Values of r close to 1 indicate numerically
+unstable score statistics. The default 0.95 follows the paper; r0 = 1 keeps all pairs
+with positive information. The same rule is applied to the permuted statistics.}
 }
 \value{
 A vector of score test statistics for a given OTU across all host genes

@@ -17,7 +17,7 @@
 #'
 #' @return A matrix of score test statistics across all OTU abundances and host genes.
 #' Rows and columns represent host gene names and OTU names, respectively.
-#' The last row contains the median of permuted score test statistics for each OTU.
+#' The last row ("GC") contains the mean of permuted score test statistics for each OTU.
 #'
 #' @examples
 #' OTU = IBD_OTU
@@ -73,7 +73,7 @@ MITScan_ZIP = function(Ymat, X=NULL, Z=NULL, A, perm, no_cores=64, seed=1) {
 #' @param Ap A matrix of permuted host gene expression.
 #'
 #' @return A vector of score test statistics for a given OTU across all host genes
-#' and the median of permuted score test statistics.
+#' and the mean of permuted score test statistics.
 #'
 #' @import pscl
 #'
@@ -123,6 +123,6 @@ scorep.zip = function(Y, X, Z, A, Ap) {
     m1 = S^2/I
     m2 = Sp^2/Ip
     m2 = m2[!is.na(m2)]
-    return(c(round(m1, 2), median(m2)))
+    return(c(round(m1, 2), mean(m2)))
   }
 }

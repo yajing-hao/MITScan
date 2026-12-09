@@ -86,18 +86,18 @@ MITScan_ZINB = function(Ymat, X=NULL, Z=NULL, A, perm, no_cores=64, seed=1, r0=0
 #'
 #' @return A vector of score test statistics for a given OTU across all host genes
 #' and the mean of permuted score test statistics.
+#' All values are NA if fitting the null model, or computing the statistics,
+#' gives an error or a warning.
 #'
 #' @import pscl
 #'
 #' @export
 scorep.zinb = function(Y, X, Z, A, Ap, r0=0.95) {
-  error0 =  tryCatch({
+  # The null model is treated as failed (all statistics NA for this OTU) if the fit
+  # or the score computation gives an error or a warning, e.g. non-convergence of
+  # zeroinfl() or a singular Hessian.
+  we = tryCatch({
     zinb1 = zeroinfl(Y ~ 0 + X | 0 + Z, dist="negbin", link="logit")
-  }, error = function(e) {e})
-
-  if (inherits(error0, "error")) {
-    return(rep(NA, ncol(A)+1))
-  } else {
     xp = ncol(X)
     zp = ncol(Z)
     mui = as.numeric(exp(X %*% coef(zinb1)[1:xp]))
@@ -139,7 +139,11 @@ scorep.zinb = function(Y, X, Z, A, Ap, r0=0.95) {
     Ip = i2p - i7p
     rp = i7p / i2p
     Ip = ifelse(Ip>0 & rp<r0, Ip, NA)
+  }, error = function(e) {e}, warning = function(w) {w})
 
+  if (inherits(we, "error") || inherits(we, "warning")) {
+    return(rep(NA, ncol(A)+1))
+  } else {
     m1 = S^2/I
     m2 = Sp^2/Ip
     m2 = m2[!is.na(m2)]

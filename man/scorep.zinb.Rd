@@ -28,6 +28,8 @@ with positive information. The same rule is applied to the permuted statistics.}
 \value{
 A vector of score test statistics for a given OTU across all host genes
 and the mean of permuted score test statistics.
+All values are NA if fitting the null model, or computing the statistics,
+gives an error or a warning.
 }
 \description{
 scorep.zinb() computes score test statistics for a given OTU
